@@ -1,56 +1,81 @@
-# Welcome to your Expo app 👋
+# BellaData
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Projeto desenvolvido para a disciplina **Mobile Applications** do curso de **MBA em Engenharia de Software** da **Impacta**.
 
-## Get started
+- **Professor:** [Uedson Reis](https://github.com/uedsonreisimpacta)
+- **Participantes:** [Jessica Arruda](https://github.com/jessicaarruda), [Bruno Salomão](https://github.com/brunosalomao34) e [Rafael Evangelista](https://github.com/EvangelistaR)
 
-1. Install dependencies
+## Sobre o projeto
+
+BellaData é um aplicativo móvel para gestão da equipe de uma clínica. Hoje ele cobre login e gerenciamento de usuários, com permissões por cargo.
+
+### Funcionalidades
+
+- **Login** com e-mail e senha.
+- **Lista de usuários** com busca por nome ou e-mail e filtro por cargo (Todos, Administradores, Profissionais e Recepção).
+- **Menu do usuário** (kebab menu em cada cartão) com Perfil, Editar e Excluir.
+- **Menu da conta** (iniciais de quem está logado) com Perfil e Sair.
+- **Criação de usuário** (botão "+") com primeiro nome, sobrenome, e-mail, senha e cargo.
+- **Perfil do usuário** em modo leitura. A senha nunca é exibida.
+
+### Cargos e permissões
+
+| Ação | Administrador | Profissional | Recepção |
+|---|---|---|---|
+| Ver perfil de qualquer usuário | Sim | Sim | Sim |
+| Criar usuário | Sim | Não | Não |
+| Editar usuários | Todos | Apenas o próprio | Apenas o próprio |
+| Alterar o cargo | Sim | Não | Não |
+| Excluir usuários | Sim (exceto a si mesmo) | Não | Não |
+
+Sempre deve existir ao menos um administrador.
+
+### Usuários de demonstração
+
+| Cargo | E-mail | Senha |
+|---|---|---|
+| Administrador | `jessica.bella-data@example.com` | `Password123@` |
+| Profissional | `rafael.bella-data@example.com` | `Password123@` |
+| Recepção | `bruno.bella-data@example.com` | `Password123@` |
+
+> **Aviso:** os dados ficam no armazenamento local do aparelho (AsyncStorage) e as senhas são guardadas em texto puro. Isso serve apenas para fins didáticos e deve ser substituído por autenticação real em um backend.
+
+## Tecnologias
+
+- [Expo](https://expo.dev) SDK 58 e React Native
+- [Expo Router](https://docs.expo.dev/router/introduction) (rotas baseadas em arquivos)
+- TypeScript
+- AsyncStorage e `react-native-svg`
+
+## Como executar
+
+1. Instale as dependências:
 
    ```bash
    npm install
    ```
 
-2. Start the app
+2. Inicie o app:
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+   Na saída, escolha abrir no simulador iOS, no emulador Android, no Expo Go ou no navegador. Também é possível usar `npm run ios`, `npm run android` ou `npm run web`.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+### Qualidade de código
 
 ```bash
-npm run reset-project
+npx expo lint        # lint
+npx tsc --noEmit     # checagem de tipos
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Estrutura
 
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```
+src/
+├── app/          # rotas (Expo Router): login, (tabs)/home, new-user, user/[id]
+├── components/   # componentes de tela e ui/ (design system BellaData)
+├── lib/          # persistência local de usuários e sessão
+└── theme/        # tokens de design
+```
